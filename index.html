@@ -17,6 +17,7 @@
             --verified-bg: rgba(16, 185, 129, 0.15);
             --verified-text: #34d399;
             --verified-border: #059669;
+            --highlight-bg: rgba(56, 189, 248, 0.1);
         }
 
         * {
@@ -116,6 +117,14 @@
             border-radius: 2px;
         }
 
+        h3.section-sub {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 2rem 0 1rem 0;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 0.5rem;
+        }
+
         /* Interests Tags */
         .tags-grid {
             display: flex;
@@ -158,14 +167,14 @@
         }
 
         .card h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 0.5rem;
             color: var(--text-main);
         }
 
         .card p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             margin-bottom: 1rem;
         }
 
@@ -189,6 +198,110 @@
 
         .card-link:hover {
             text-decoration: underline;
+        }
+
+        /* Featured TITS Publication Card */
+        .featured-pub {
+            background: linear-gradient(145deg, var(--bg-secondary), #1e293b);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+            position: relative;
+        }
+
+        .pub-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--highlight-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .featured-pub h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .authors {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .journal-name {
+            font-size: 1rem;
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Publication List Items */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .pub-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .pub-item:hover {
+            border-color: var(--accent);
+        }
+
+        .pub-item h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .pub-item .pub-authors {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .pub-item .pub-venue {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .pub-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .badge-year {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
         /* Certification Special Card */
@@ -258,7 +371,6 @@
             color: var(--text-main);
         }
 
-        /* NEW: Styled Link for Certification Database */
         .cert-link {
             font-size: 0.95rem;
             font-weight: 600;
@@ -340,7 +452,7 @@
             h1 { font-size: 2.25rem; }
             header { padding: 4rem 0 2rem; }
             section { padding: 2.5rem 0; }
-            .cert-card { padding: 1.25rem; }
+            .cert-card, .featured-pub { padding: 1.25rem; }
         }
     </style>
 </head>
@@ -384,10 +496,9 @@
                         <label>Certification Type</label>
                         <span>Fixed System (고정형)</span>
                     </div>
-                    <!-- UPDATED: Replaced Validity Date with Official Web Page Link -->
                     <div class="cert-item">
                         <label>Official Database</label>
-                        <a href="https://www.ksecurity.or.kr/kisis/subIndex/90.do" target="_blank" class="cert-link">About Certification ↗</a>
+                        <a href="https://www.ksecurity.or.kr/kisis/subIndex/90.do" target="_blank" class="cert-link">View Verification ↗</a>
                     </div>
                 </div>
 
@@ -395,37 +506,176 @@
                     Officially evaluated and certified by the <strong>Korea Internet & Security Agency (KISA)</strong> under the Ministry of Science and ICT. The <strong>AI Metro 1.0</strong> intelligent video analytics system achieved over <strong>90% detection accuracy</strong> across rigorous test datasets in three critical public safety domains: <strong>Loitering (배회)</strong>, <strong>Intrusion (침입)</strong>, and <strong>Falling / Collapsing (쓰러짐)</strong>.
                 </p>
 
-                <!-- Save your screenshot image as 'kisa-cert.png' in your GitHub repository to display it here -->
                 <div class="cert-image-container">
                     <img src="kisa-cert.png" alt="KISA Certificate Registration Database Verification - AI Metro 1.0" onerror="this.style.display='none'">
                 </div>
             </div>
         </section>
 
-        <!-- NEW SECTION: Publications -->
+        <!-- UPDATED SECTION: Publications -->
         <section id="publications">
             <h2>Publications</h2>
-            <div class="grid">
-                <div class="card">
-                    <div>
-                        <div class="card-meta">Journal Paper</div>
-                        <h3>Intelligent Transportation Monitoring Systems</h3>
-                        <p>Research focusing on real-time computer vision architectures and passenger movement analysis in transit environments.</p>
-                    </div>
-                    <a href="#" class="card-link">Read Manuscript ↗</a>
+            
+            <!-- FEATURED PAPER: TITS (Placed at the very top as requested!) -->
+            <div class="featured-pub">
+                <div class="pub-badge">★ Featured Journal Paper (Top Priority)</div>
+                <h3>Passenger Trajectory Model and Passenger Movement Estimation System for Preventing Passenger Subway Door Accidents</h3>
+                <div class="authors">Hee Jo, Y. Li, L. Lim, Jo Woon Chong</div>
+                <div class="journal-name">IEEE Transactions on Intelligent Transportation Systems (IEEE TITS)</div>
+                <p>Developing robust deep-learning architectures and spatial trajectory modeling to estimate passenger flow and actively prevent door entrapment and safety accidents in urban rail environments.</p>
+                <div class="pub-meta-row" style="margin-top: 1rem;">
+                    <span style="color: var(--accent); font-weight: 600;">Status: Published / Accepted</span>
+                    <span class="badge-year">2026</span>
                 </div>
-                <div class="card">
-                    <div>
-                        <div class="card-meta">Conference Proceedings</div>
-                        <h3>Advanced Neural Network Applications in Engineering</h3>
-                        <p>Presented findings on deep learning optimizations and embedded system implementations at international engineering conferences.</p>
+            </div>
+
+            <h3 class="section-sub">International Conferences & Journals</h3>
+            <div class="pub-list">
+                <div class="pub-item">
+                    <h4>Real-Time Passenger Movement Estimation for Subway Door Safety Using Deep Learning</h4>
+                    <div class="pub-authors">Hee Jo, L. Lim, Jo Woon Chong</div>
+                    <div class="pub-venue">2025 IEEE Transportation Electrification Conference and Expo, Asia-Pacific (ITEC-AP)</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 1</span>
+                        <span class="badge-year">2025</span>
                     </div>
-                    <a href="#" class="card-link">View Presentation ↗</a>
+                </div>
+                <div class="pub-item">
+                    <h4>Trajectory Modeling of Passengers on a Subway Platform with Stairs</h4>
+                    <div class="pub-authors">Hee Jo, Jo Woon Chong</div>
+                    <div class="pub-venue">Proceedings of the UKC 2021, Los Angeles, 328</div>
+                    <div class="pub-meta-row">
+                        <span>Conference Proceedings</span>
+                        <span class="badge-year">2021</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>A Study on the Design and Speed Control of the Switched Reluctance Motor for Railway Traction Application</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 김경화</div>
+                    <div class="pub-venue">한국철도학회 논문집 (Journal of the Korean Society for Railway), 15 (3), 237-243</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 1</span>
+                        <span class="badge-year">2012</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-sub">Domestic Korean Railway Journals (KSR)</h3>
+            <div class="pub-list">
+                <div class="pub-item">
+                    <h4>A study on the dwell time calculation of Seoul Metro Line 2 for automated operation</h4>
+                    <div class="pub-authors">Hee Jo, SH Choi</div>
+                    <div class="pub-venue">Journal of the Korean Society for Railway 2016, 344-349</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 4</span>
+                        <span class="badge-year">2016</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>A Study on the Improvement of Platform Screen Door system (스크린도어 시스템 개선에 관한 연구)</h4>
+                    <div class="pub-authors">최상호, 류경신, 조희 (Hee Jo), 황태상</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 721-728</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 8</span>
+                        <span class="badge-year">2014</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>A study on the safety operation of Seoul Metro line 2 platform screen door system</h4>
+                    <div class="pub-authors">Hee Jo</div>
+                    <div class="pub-venue">The Korean Society for Railway, 2013 Autumn Conference, 1223</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 5</span>
+                        <span class="badge-year">2013</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-sub">Recent Conference & Academic Proceedings (2023–2024)</h3>
+            <div class="pub-list">
+                <div class="pub-item">
+                    <h4>열차 정차시간과 혼잡도의 비선형적 관계 분석: 서울 4호선 명동역을 중심으로</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 류경훈, 백경환, 류경신</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 164-164</div>
+                    <div class="pub-meta-row">
+                        <span>Cited by: 1</span>
+                        <span class="badge-year">2024</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>Analysis of the Relationship Between Congestion and Dwell Time at Major Urban Rail Transfer Stations : Focusing on Four Stations on Seoul metro Line 4</h4>
+                    <div class="pub-authors">배승환, 조희 (Hee Jo), 류경훈, 류경신, 김시곤</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 31-32</div>
+                    <div class="pub-meta-row">
+                        <span>Conference Paper</span>
+                        <span class="badge-year">2024</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>물체 검지 알고리즘을 활용한 이미지 속 사람 행동 인식 (Human Action Recognition in Images Using Object Detection Algorithms)</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 김호수, 변홍구, 최용호</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 12-12</div>
+                    <div class="pub-meta-row">
+                        <span>Conference Paper</span>
+                        <span class="badge-year">2023</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>레이다기반 역사 공중화장실 재실자 생체리듬 검지에 관한 연구 (Radar-Based Biorhythm Detection of Occupants in Station Public Restrooms)</h4>
+                    <div class="pub-authors">김호수, 조희 (Hee Jo), 변홍구, 최용호</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 13-13</div>
+                    <div class="pub-meta-row">
+                        <span>Conference Paper</span>
+                        <span class="badge-year">2023</span>
+                    </div>
+                </div>
+                <div class="pub-item">
+                    <h4>Passenger trajectory analysis of passengers descending a subway station staircase</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 김인곤, 허영훈, 노갑진, 손병희</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 62-63</div>
+                    <div class="pub-meta-row">
+                        <span>Conference Paper</span>
+                        <span class="badge-year">2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-sub">Earlier Engineering & Safety Studies (2011–2017)</h3>
+            <div class="pub-list">
+                <div class="pub-item">
+                    <h4>A Study on Train Operator’s Behavior in the Automated Train and Individualism Collectivism</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 김은희, 남기웅</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 33-41</div>
+                    <div class="pub-meta-row"><span>Conference Paper</span><span class="badge-year">2017</span></div>
+                </div>
+                <div class="pub-item">
+                    <h4>A study on the electric circuit improvement to prevent an unopened PSD accident</h4>
+                    <div class="pub-authors">김상윤, 조희 (Hee Jo), 김형렬, 김춘수, 윤호, 윤대규</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 295-299</div>
+                    <div class="pub-meta-row"><span>Conference Paper</span><span class="badge-year">2015</span></div>
+                </div>
+                <div class="pub-item">
+                    <h4>A Study of User Centered Rail-Cab Design</h4>
+                    <div class="pub-authors">이성섭, 조희 (Hee Jo), 함규호, 조성근</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 608-614</div>
+                    <div class="pub-meta-row"><span>Conference Paper</span><span class="badge-year">2014</span></div>
+                </div>
+                <div class="pub-item">
+                    <h4>ICEE 2011 참관기 (Attendance Report on ICEE 2011)</h4>
+                    <div class="pub-authors">조희 (Hee Jo)</div>
+                    <div class="pub-venue">전력전자학회지 (The Korean Institute of Power Electronics), 17 (6), 48-50</div>
+                    <div class="pub-meta-row"><span>Journal Article</span><span class="badge-year">2012</span></div>
+                </div>
+                <div class="pub-item">
+                    <h4>A Study on the SRM Torque Computation According to Different Stator Pole Shapes</h4>
+                    <div class="pub-authors">조희 (Hee Jo), 이종우, 김경화</div>
+                    <div class="pub-venue">한국철도학회 학술발표대회논문집, 693-696</div>
+                    <div class="pub-meta-row"><span>Conference Paper</span><span class="badge-year">2011</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- NEW SECTION: Web News & Media -->
+        <!-- Web News & Media -->
         <section id="news">
             <h2>Web News & Media</h2>
             <div class="grid">
