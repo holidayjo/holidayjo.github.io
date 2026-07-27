@@ -18,6 +18,9 @@
             --verified-text: #34d399;
             --verified-border: #059669;
             --highlight-bg: rgba(56, 189, 248, 0.1);
+            --warning-bg: rgba(245, 158, 11, 0.15);
+            --warning-text: #fbbf24;
+            --warning-border: #d97706;
         }
 
         * {
@@ -39,9 +42,26 @@
             padding: 0 2rem;
         }
 
+        /* NEW: Under Construction Banner */
+        .construction-banner {
+            background-color: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            color: var(--warning-text);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
         /* Header / Hero Section */
         header {
-            padding: 6rem 0 4rem;
+            padding: 4rem 0 4rem;
             border-bottom: 1px solid var(--border);
         }
 
@@ -72,7 +92,7 @@
         .social-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         .btn {
@@ -91,6 +111,17 @@
             background-color: var(--accent);
             color: var(--bg-primary);
             border-color: var(--accent);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: #ffffff;
         }
 
         /* Sections */
@@ -142,7 +173,7 @@
             color: var(--text-main);
         }
 
-        /* Cards for Research / Projects / Pubs / News */
+        /* Cards for Research / Projects / Pubs / News / Patents */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -405,6 +436,59 @@
             display: block;
         }
 
+        /* NEW: CV Section Card */
+        .cv-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cv-section h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cv-section ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .cv-section ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .cv-section ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
         /* Timeline / Education */
         .timeline-item {
             margin-bottom: 1.5rem;
@@ -450,15 +534,21 @@
 
         @media (max-width: 600px) {
             h1 { font-size: 2.25rem; }
-            header { padding: 4rem 0 2rem; }
+            header { padding: 3rem 0 2rem; }
             section { padding: 2.5rem 0; }
-            .cert-card, .featured-pub { padding: 1.25rem; }
+            .cert-card, .featured-pub, .cv-box { padding: 1.25rem; }
+            .cv-header { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <!-- NEW: Under Construction Banner -->
+        <div class="construction-banner">
+            <span>⚠️ <strong>Notice:</strong> This webpage is currently under construction and being continuously updated with new research and projects.</span>
+        </div>
+
         <!-- Hero Section -->
         <header>
             <h1>Hee Jo</h1>
@@ -470,8 +560,10 @@
                 <a href="https://github.com/holidayjo" class="btn" target="_blank">GitHub</a>
                 <a href="#certifications" class="btn">Certifications</a>
                 <a href="#publications" class="btn">Publications</a>
+                <a href="#patents" class="btn">Patents</a>
+                <a href="#cv" class="btn">CV</a>
                 <a href="#news" class="btn">Web News</a>
-                <a href="#research" class="btn">Research & Projects</a>
+                <a href="#research" class="btn">Research</a>
             </div>
         </header>
 
@@ -512,11 +604,11 @@
             </div>
         </section>
 
-        <!-- UPDATED SECTION: Publications -->
+        <!-- Publications -->
         <section id="publications">
             <h2>Publications</h2>
             
-            <!-- FEATURED PAPER: TITS (Placed at the very top as requested!) -->
+            <!-- FEATURED PAPER: TITS -->
             <div class="featured-pub">
                 <div class="pub-badge">★ Featured Journal Paper (Top Priority)</div>
                 <h3>Passenger Trajectory Model and Passenger Movement Estimation System for Preventing Passenger Subway Door Accidents</h3>
@@ -671,6 +763,65 @@
                     <div class="pub-authors">조희 (Hee Jo), 이종우, 김경화</div>
                     <div class="pub-venue">한국철도학회 학술발표대회논문집, 693-696</div>
                     <div class="pub-meta-row"><span>Conference Paper</span><span class="badge-year">2011</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Patents & Inventions -->
+        <section id="patents">
+            <h2>Patents & Inventions</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Registered Patent / Application</div>
+                        <h3>Intelligent Video Surveillance System for Transit Safety</h3>
+                        <p>An automated anomaly detection architecture configured to monitor railway platforms in real-time and mitigate passenger accidents using computer vision.</p>
+                    </div>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Status: Pending / Issued</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Invention & System Design</div>
+                        <h3>Passenger Trajectory Tracking and Early Warning Apparatus</h3>
+                        <p>A specialized hardware and software system utilizing deep neural networks to forecast spatial movements and prevent door entrapment hazards.</p>
+                    </div>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Status: Pending / Issued</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Curriculum Vitae (CV) -->
+        <section id="cv">
+            <h2>Curriculum Vitae</h2>
+            <div class="cv-box">
+                <div class="cv-header">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: var(--text-main);">Hee Jo</h3>
+                        <p style="color: var(--accent);">Doctoral Student & Researcher | Electrical & Computer Engineering</p>
+                    </div>
+                    <!-- Upload your resume file named 'Hee_Jo_CV.pdf' to your repo to make this button work! -->
+                    <a href="Hee_Jo_CV.pdf" target="_blank" class="btn btn-primary">📄 Download Full CV (PDF)</a>
+                </div>
+
+                <div class="cv-grid">
+                    <div class="cv-section">
+                        <h4>Core Competencies</h4>
+                        <ul>
+                            <li>Deep Learning & Computer Vision Architectures</li>
+                            <li>Intelligent Transportation Systems (ITS)</li>
+                            <li>Time-Series Sequence & Predictive Modeling</li>
+                            <li>Real-Time Embedded Safety Systems</li>
+                            <li>Medical & Ophthalmic Image Processing</li>
+                        </ul>
+                    </div>
+                    <div class="cv-section">
+                        <h4>Education Highlights</h4>
+                        <ul>
+                            <li><strong>Ph.D. Student / Researcher</strong> – Electrical & Computer Engineering</li>
+                            <li><strong>Master of Science (M.S.)</strong> – Electrical Engineering</li>
+                            <li>Published researcher in top-tier IEEE journals and international engineering conferences.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
