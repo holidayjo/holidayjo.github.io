@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hee Jo | Researcher & Engineer</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header / Hero Section */
+        header {
+            padding: 6rem 0 4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio {
+            font-size: 1.1rem;
+            max-width: 700px;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background-color: var(--bg-secondary);
+            color: var(--accent);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Interests Tags */
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Cards for Research / Projects */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Timeline / Education */
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            border-left: 2px solid var(--border);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.25rem; }
+            header { padding: 4rem 0 2rem; }
+            section { padding: 2.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header>
+            <h1>Hee Jo</h1>
+            <div class="subtitle">Doctoral Researcher & Electrical Engineer</div>
+            <p class="bio">
+                Welcome to my personal webpage. I am an engineer and researcher focusing on advanced computing architectures, deep learning, and intelligent systems. I am passionate about bridging theoretical modeling with robust, real-world implementations.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/holidayjo" class="btn" target="_blank">GitHub</a>
+                <a href="mailto:your.email@example.com" class="btn">Email Contact</a>
+                <a href="#research" class="btn">Research & Projects</a>
+            </div>
+        </header>
+
+        <!-- Research Interests -->
+        <section id="interests">
+            <h2>Research Interests</h2>
+            <div class="tags-grid">
+                <div class="tag">Computer Vision & Object Detection</div>
+                <div class="tag">Deep Learning Architectures</div>
+                <div class="tag">Intelligent Transportation Systems</div>
+                <div class="tag">Time-Series & Predictive Modeling</div>
+                <div class="tag">Medical Image Processing</div>
+                <div class="tag">Embedded & Real-Time Systems</div>
+            </div>
+        </section>
+
+        <!-- Featured Projects & Research -->
+        <section id="research">
+            <h2>Selected Research & Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-meta">Computer Vision</div>
+                    <h3>Real-Time Object Detection Frameworks</h3>
+                    <p>Benchmarking and parameter optimization of single-frame detection networks for high-reliability monitoring and safety applications.</p>
+                </div>
+                <div class="card">
+                    <div class="card-meta">Predictive Modeling</div>
+                    <h3>Time-Series Sequence Analysis</h3>
+                    <p>Developing recurrent neural network architectures (such as LSTMs) to analyze behavioral patterns, predict risks, and mitigate system errors.</p>
+                </div>
+                <div class="card">
+                    <div class="card-meta">Image Processing</div>
+                    <h3>Advanced Feature Extraction</h3>
+                    <p>Investigating convolutional neural network pipelines and feature fusion modules for classification and interpretability in complex image datasets.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Background -->
+        <section id="background">
+            <h2>Background</h2>
+            <div class="timeline-item">
+                <div class="timeline-title">Ph.D. Researcher in Electrical & Computer Engineering</div>
+                <div class="timeline-date">Current</div>
+                <div class="timeline-desc">Focusing on deep learning algorithms, computer vision pipelines, and intelligent systems optimization.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-title">Master of Science in Electrical Engineering</div>
+                <div class="timeline-date">Completed</div>
+                <div class="timeline-desc">Advanced graduate studies emphasizing analytical modeling and electrical systems engineering.</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Hee Jo. Hosted on GitHub Pages.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
