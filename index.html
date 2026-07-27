@@ -133,7 +133,7 @@
             color: var(--text-main);
         }
 
-        /* Cards for Research / Projects */
+        /* Cards for Research / Projects / Pubs / News */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -147,6 +147,9 @@
             border-radius: 8px;
             padding: 1.5rem;
             transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .card:hover {
@@ -172,9 +175,23 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
         }
 
-        /* NEW: Certification Special Card */
+        .card-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: auto;
+            display: inline-block;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Certification Special Card */
         .cert-card {
             background: linear-gradient(145deg, var(--bg-secondary), #1e293b);
             border: 1px solid var(--verified-border);
@@ -239,6 +256,19 @@
             font-size: 0.95rem;
             font-weight: 600;
             color: var(--text-main);
+        }
+
+        /* NEW: Styled Link for Certification Database */
+        .cert-link {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cert-link:hover {
+            text-decoration: underline;
         }
 
         .cert-desc {
@@ -327,11 +357,13 @@
             <div class="social-links">
                 <a href="https://github.com/holidayjo" class="btn" target="_blank">GitHub</a>
                 <a href="#certifications" class="btn">Certifications</a>
+                <a href="#publications" class="btn">Publications</a>
+                <a href="#news" class="btn">Web News</a>
                 <a href="#research" class="btn">Research & Projects</a>
             </div>
         </header>
 
-        <!-- NEW SECTION: Certifications & Achievements -->
+        <!-- Certifications & Achievements -->
         <section id="certifications">
             <h2>National Certifications & Achievements</h2>
             <div class="cert-card">
@@ -352,9 +384,10 @@
                         <label>Certification Type</label>
                         <span>Fixed System (고정형)</span>
                     </div>
+                    <!-- UPDATED: Replaced Validity Date with Official Web Page Link -->
                     <div class="cert-item">
-                        <label>Validity Period</label>
-                        <span>2023.12.29 – 2026.12.28</span>
+                        <label>Official Database</label>
+                        <a href="https://www.ksecurity.or.kr/kisis/subIndex/90.do" target="_blank" class="cert-link">View Verification ↗</a>
                     </div>
                 </div>
 
@@ -365,6 +398,52 @@
                 <!-- Save your screenshot image as 'kisa-cert.png' in your GitHub repository to display it here -->
                 <div class="cert-image-container">
                     <img src="kisa-cert.png" alt="KISA Certificate Registration Database Verification - AI Metro 1.0" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Publications -->
+        <section id="publications">
+            <h2>Publications</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Journal Paper</div>
+                        <h3>Intelligent Transportation Monitoring Systems</h3>
+                        <p>Research focusing on real-time computer vision architectures and passenger movement analysis in transit environments.</p>
+                    </div>
+                    <a href="#" class="card-link">Read Manuscript ↗</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Conference Proceedings</div>
+                        <h3>Advanced Neural Network Applications in Engineering</h3>
+                        <p>Presented findings on deep learning optimizations and embedded system implementations at international engineering conferences.</p>
+                    </div>
+                    <a href="#" class="card-link">View Presentation ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Web News & Media -->
+        <section id="news">
+            <h2>Web News & Media</h2>
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Tech & Safety News</div>
+                        <h3>AI Metro 1.0 Deployment and Public Safety Impact</h3>
+                        <p>Coverage on the implementation of intelligent CCTV systems to enhance passenger safety and prevent accidents in urban transit networks.</p>
+                    </div>
+                    <a href="https://www.ksecurity.or.kr/kisis/subIndex/90.do" target="_blank" class="card-link">Read Article ↗</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-meta">Institutional Release</div>
+                        <h3>Next-Generation AI Surveillance Systems</h3>
+                        <p>Highlighting ongoing advancements in smart anomaly detection, system reliability, and automated real-time alerts.</p>
+                    </div>
+                    <a href="#" class="card-link">Learn More ↗</a>
                 </div>
             </div>
         </section>
