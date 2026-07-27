@@ -14,6 +14,9 @@
             --accent: #38bdf8;
             --accent-hover: #0284c7;
             --border: #475569;
+            --verified-bg: rgba(16, 185, 129, 0.15);
+            --verified-text: #34d399;
+            --verified-border: #059669;
         }
 
         * {
@@ -67,6 +70,7 @@
 
         .social-links {
             display: flex;
+            flex-wrap: wrap;
             gap: 1rem;
         }
 
@@ -170,6 +174,95 @@
             letter-spacing: 0.05em;
         }
 
+        /* NEW: Certification Special Card */
+        .cert-card {
+            background: linear-gradient(145deg, var(--bg-secondary), #1e293b);
+            border: 1px solid var(--verified-border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--verified-bg);
+            color: var(--verified-text);
+            border: 1px solid var(--verified-border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .cert-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-subtitle {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .cert-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-item span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .cert-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-image-container {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--bg-primary);
+            text-align: center;
+        }
+
+        .cert-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         /* Timeline / Education */
         .timeline-item {
             margin-bottom: 1.5rem;
@@ -217,6 +310,7 @@
             h1 { font-size: 2.25rem; }
             header { padding: 4rem 0 2rem; }
             section { padding: 2.5rem 0; }
+            .cert-card { padding: 1.25rem; }
         }
     </style>
 </head>
@@ -232,10 +326,48 @@
             </p>
             <div class="social-links">
                 <a href="https://github.com/holidayjo" class="btn" target="_blank">GitHub</a>
-                <a href="mailto:your.email@example.com" class="btn">Email Contact</a>
+                <a href="#certifications" class="btn">Certifications</a>
                 <a href="#research" class="btn">Research & Projects</a>
             </div>
         </header>
+
+        <!-- NEW SECTION: Certifications & Achievements -->
+        <section id="certifications">
+            <h2>National Certifications & Achievements</h2>
+            <div class="cert-card">
+                <div class="cert-badge">✓ KISA Certified Performance</div>
+                <div class="cert-title">Intelligent CCTV Performance Test Certification</div>
+                <div class="cert-subtitle">AI Metro 1.0 — Korea Internet & Security Agency (KISA)</div>
+                
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <label>Certificate Number</label>
+                        <span>KISA-IC-2023-030</span>
+                    </div>
+                    <div class="cert-item">
+                        <label>Developer / Org</label>
+                        <span>Seoul Metro (서울교통공사)</span>
+                    </div>
+                    <div class="cert-item">
+                        <label>Certification Type</label>
+                        <span>Fixed System (고정형)</span>
+                    </div>
+                    <div class="cert-item">
+                        <label>Validity Period</label>
+                        <span>2023.12.29 – 2026.12.28</span>
+                    </div>
+                </div>
+
+                <p class="cert-desc">
+                    Officially evaluated and certified by the <strong>Korea Internet & Security Agency (KISA)</strong> under the Ministry of Science and ICT. The <strong>AI Metro 1.0</strong> intelligent video analytics system achieved over <strong>90% detection accuracy</strong> across rigorous test datasets in three critical public safety domains: <strong>Loitering (배회)</strong>, <strong>Intrusion (침입)</strong>, and <strong>Falling / Collapsing (쓰러짐)</strong>.
+                </p>
+
+                <!-- Save your screenshot image as 'kisa-cert.png' in your GitHub repository to display it here -->
+                <div class="cert-image-container">
+                    <img src="kisa-cert.png" alt="KISA Certificate Registration Database Verification - AI Metro 1.0" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </section>
 
         <!-- Research Interests -->
         <section id="interests">
